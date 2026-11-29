@@ -1,0 +1,42 @@
+{
+  "_comment": [
+    "Performance budgets of the example site. They are checked by",
+    "scripts/perf-check.py and documented in PERFORMANCE.md.",
+    "The values follow PLANNING.md section 5.2; the measured values of the",
+    "last run are listed in PERFORMANCE.md as well."
+  ],
+  "javascript": {
+    "_comment": "The theme ships without JavaScript. Any script breaks the budget.",
+    "max_bytes": 0
+  },
+  "css": {
+    "_comment": "PLANNING.md 5.2: keep the core bundle below 30 KB gzip.",
+    "max_gzip_bytes": 30720
+  },
+  "fonts": {
+    "_comment": "System font stack, no external font request.",
+    "max_external_requests": 0
+  },
+  "third_party": {
+    "_comment": "The theme loads every resource from its own server.",
+    "max_requests_per_page": 0
+  },
+  "page": {
+    "_comment": "HTML + CSS + images of one page, compressed and uncompressed.",
+    "max_gzip_bytes": 20480,
+    "max_raw_bytes": 51200
+  },
+  "html": {
+    "_comment": "The largest single page, uncompressed.",
+    "max_raw_bytes": 20480
+  },
+  "images": {
+    "_comment": "Every image carries alternative text and a loading attribute.",
+    "max_without_loading": 0,
+    "max_without_alt": 0
+  },
+  "response_time": {
+    "_comment": "Median response time of the local server, warm cache.",
+    "max_median_ms": 100
+  }
+}

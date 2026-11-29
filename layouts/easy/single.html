@@ -9,6 +9,31 @@
       <p class="easy-post__date">
         <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>
       </p>
+      {{- /* Link to the other versions of this text (other languages, the
+             regular wording). The easy-language pages have no sidebar, so the
+             switcher is repeated here. */ -}}
+      {{- $easySection := .Site.Params.easyLanguage.section | default "easy" -}}
+      {{- $easyLabel := .Site.Params.easyLanguage.label | default "Easy language" -}}
+      {{- with .Translations }}
+        <ul class="easy-post__alternatives" aria-label="Other versions of this text">
+          {{- range . }}
+            {{- $label := .Language.Label -}}
+            {{- if eq .Section $easySection -}}
+              {{- if ne .Language.Lang $.Language.Lang -}}
+                {{- $label = printf "%s (%s)" $easyLabel .Language.Label -}}
+              {{- else -}}
+                {{- $label = $easyLabel -}}
+              {{- end -}}
+            {{- end -}}
+            <li>
+              {{- /* "lang" marks a link whose text is written in another
+                     language than the current page. "hreflang" is only valid
+                     on <link> and <area> elements, never on <a>. */ -}}
+              <a href="{{ .RelPermalink }}"{{ if ne .Language.Lang $.Language.Lang }} lang="{{ .Language.Locale | default .Language.Lang }}"{{ end }}>{{ $label }}</a>
+            </li>
+          {{- end }}
+        </ul>
+      {{- end }}
     </header>
 
     <div class="easy-post__content">

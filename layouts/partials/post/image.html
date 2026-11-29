@@ -1,0 +1,45 @@
+{{- /* Post image: renders the picture of an article for the front page.
+       Resolution order:
+         1. "image" front matter as a page resource (page bundle)
+         2. "image" front matter as a site or theme asset
+         3. "image" front matter as a plain URL or path
+         4. the theme placeholder image (assets/images/placeholder.svg)
+       The alternative text comes from "imageAlt" front matter; an empty alt
+       marks the picture as decorative.
+       Expects a dict with "page" (the article) and optionally "eager" (bool,
+       true for pictures above the fold – they are loaded with a high
+       priority). */ -}}
+{{- $page := .page -}}
+{{- $eager := .eager | default false -}}
+{{- $src := "" -}}
+{{- with $page.Params.image }}{{ $src = . }}{{ end -}}
+{{- $alt := $page.Params.imageAlt | default "" -}}
+{{- $url := "" -}}
+{{- $width := 0 -}}
+{{- $height := 0 -}}
+{{- with $src -}}
+  {{- $name := . -}}
+  {{- $res := "" -}}
+  {{- with $page.Resources }}{{ $res = .GetMatch $name }}{{ end -}}
+  {{- if not $res }}{{ $res = resources.Get $name }}{{ end -}}
+  {{- if $res -}}
+    {{- $url = $res.RelPermalink -}}
+    {{- if reflect.IsImageResourceProcessable $res -}}
+      {{- $width = $res.Width -}}
+      {{- $height = $res.Height -}}
+    {{- end -}}
+  {{- else if or (hasPrefix $name "http://") (hasPrefix $name "https://") (hasPrefix $name "//") -}}
+    {{- $url = $name | safeURL -}}
+  {{- else -}}
+    {{- $url = $name | relURL -}}
+  {{- end -}}
+{{- else -}}
+  {{- with resources.Get "images/placeholder.svg" -}}
+    {{- $url = .RelPermalink -}}
+  {{- end -}}
+{{- end -}}
+{{- with $url }}
+  <figure class="newspaper__figure">
+    <img class="newspaper__image" src="{{ . }}" alt="{{ $alt }}"{{ if gt $width 0 }} width="{{ $width }}"{{ end }}{{ if gt $height 0 }} height="{{ $height }}"{{ end }} loading="{{ if $eager }}eager{{ else }}lazy{{ end }}"{{ if $eager }} fetchpriority="high"{{ end }} decoding="async">
+  </figure>
+{{- end }}

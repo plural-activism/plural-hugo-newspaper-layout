@@ -1,0 +1,63 @@
+{{- /* Widget: Language switcher.
+       Lists the language options of the current page and lets the reader switch
+       between them:
+         1. the translations of the current page – Hugo groups them by file name
+            or by the "translationKey" front matter, so the easy-language
+            version of a post shows up here as well
+         2. if the page has no translation: the other languages of the site,
+            linking to the matching page, to its section or to the home page
+       Expects the page context (.) */ -}}
+{{- $current := . -}}
+{{- $easySection := .Site.Params.easyLanguage.section | default "easy" -}}
+{{- $easyLabel := .Site.Params.easyLanguage.label | default "Easy language" -}}
+{{- $all := .AllTranslations -}}
+{{- $hasTranslations := gt (len .Translations) 0 -}}
+{{- $path := $current.Path -}}
+{{- $sectionPath := printf "/%s" $current.Section -}}
+{{- $options := slice -}}
+{{- range hugo.Sites -}}
+  {{- $lang := .Language.Lang -}}
+  {{- $variants := slice -}}
+  {{- if $hasTranslations -}}
+    {{- range $all -}}
+      {{- if eq .Language.Lang $lang }}{{ $variants = $variants | append . }}{{ end -}}
+    {{- end -}}
+  {{- else -}}
+    {{- $target := .GetPage $path -}}
+    {{- if not $target }}{{ $target = .GetPage $sectionPath }}{{ end -}}
+    {{- with $target }}{{ $variants = $variants | append . }}{{ end -}}
+  {{- end -}}
+  {{- range $variants -}}
+    {{- $options = $options | append (dict "page" . "easy" (eq .Section $easySection) "current" (eq .RelPermalink $current.RelPermalink)) -}}
+  {{- end -}}
+{{- end -}}
+{{- if gt (len $options) 1 -}}
+  {{- $easyCount := 0 -}}
+  {{- range $options }}{{ if .easy }}{{ $easyCount = add $easyCount 1 }}{{ end }}{{ end -}}
+  <aside class="widget widget--language-switcher" aria-labelledby="language-switcher-heading">
+    <h2 id="language-switcher-heading" class="widget__title">Language</h2>
+    <ul class="widget__list widget__list--languages">
+      {{- range $options }}
+        {{- $label := .page.Language.Label -}}
+        {{- if .easy -}}
+          {{- if gt $easyCount 1 -}}
+            {{- $label = printf "%s (%s)" $easyLabel .page.Language.Label -}}
+          {{- else -}}
+            {{- $label = $easyLabel -}}
+          {{- end -}}
+        {{- end -}}
+        {{- $hreflang := .page.Language.Locale | default .page.Language.Lang -}}
+        <li class="widget__item widget__item--language{{ if .current }} widget__item--current{{ end }}">
+          {{- if .current }}
+            <span class="language-option language-option--current" aria-current="true">{{ $label }}</span>
+          {{- else }}
+            {{- /* "lang" marks a link whose text is written in another language
+                   than the current page. "hreflang" is only valid on <link>
+                   and <area> elements, never on <a>. */ -}}
+            <a class="language-option" href="{{ .page.RelPermalink }}"{{ if ne .page.Language.Lang $current.Language.Lang }} lang="{{ $hreflang }}"{{ end }}>{{ $label }}</a>
+          {{- end }}
+        </li>
+      {{- end }}
+    </ul>
+  </aside>
+{{- end -}}

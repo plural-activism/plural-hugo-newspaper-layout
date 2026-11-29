@@ -17,6 +17,9 @@
     sans-serif;
   --font-mono: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas,
     monospace;
+  /* System serif stack – used for the newspaper headlines (0 external requests) */
+  --font-heading: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman",
+    serif;
   --font-size-base: 1rem;        /* 16 px */
   --font-size-sm:   0.875rem;
   --font-size-lg:   1.125rem;
@@ -206,9 +209,20 @@ body {
   border-radius: 2px;
 }
 
-/* Remove default outline when :focus-visible is supported */
-:focus:not(:focus-visible) {
-  outline: none;
+/* Browsers without support for :focus-visible keep the user agent outline. */
+@supports not selector(:focus-visible) {
+  :focus {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
+  }
+}
+
+/* Remove the outline for pointer interaction – but only in browsers that
+   support :focus-visible. Older browsers keep the user agent outline. */
+@supports selector(:focus-visible) {
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -315,10 +329,13 @@ img {
 
 /* Visually hidden utility (used for screen-reader-only labels) */
 .visually-hidden {
+  border: 0;
   clip: rect(0 0 0 0);
   clip-path: inset(50%);
   height: 1px;
+  margin: -1px;
   overflow: hidden;
+  padding: 0;
   position: absolute;
   white-space: nowrap;
   width: 1px;
@@ -822,6 +839,40 @@ main {
   text-decoration: underline;
 }
 
+/* Language switcher widget */
+.widget__list--languages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.widget__item--language {
+  border-block-end: none;
+  padding: 0;
+}
+
+.language-option {
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+  display: inline-block;
+  font-size: var(--font-size-sm);
+  padding: var(--space-1) var(--space-3);
+  text-decoration: none;
+}
+
+.language-option:hover {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-bg);
+}
+
+.language-option--current {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-bg);
+  font-weight: 700;
+}
+
 /* --------------------------------------------------------------------------
    19. Static page
    -------------------------------------------------------------------------- */
@@ -1001,4 +1052,244 @@ main {
   color: var(--color-text-muted);
   font-size: var(--font-size-base);
   margin: 0;
+}
+
+/* Links to the other versions of an easy-language text */
+.easy-post__alternatives {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  list-style: none;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+}
+
+.easy-post__alternatives a {
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+  display: inline-block;
+  font-size: var(--font-size-sm);
+  padding: var(--space-1) var(--space-3);
+  text-decoration: none;
+}
+
+.easy-post__alternatives a:hover {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-bg);
+}
+
+/* --------------------------------------------------------------------------
+   21. Front page – newspaper layout
+       Three rows of three articles: the lead row shows a picture on every
+       article and puts the biggest headline in the middle column, the second
+       row shows pictures on the outer articles only, the third row is text
+       only. Below 48rem the front page degrades to a plain article list
+       with title, category and description.
+   -------------------------------------------------------------------------- */
+.frontpage {
+  display: block;
+}
+
+/* The widgets of the front page form a strip below the newspaper. */
+.frontpage .sidebar {
+  display: grid;
+  gap: var(--space-6);
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  margin-block-start: var(--space-8);
+}
+
+.newspaper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+/* Masthead */
+.newspaper__masthead {
+  border-block-end: 3px double var(--color-border);
+  padding-block-end: var(--space-4);
+  text-align: center;
+}
+
+.newspaper__masthead h1 {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-xl);
+  letter-spacing: 0.04em;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.newspaper__standfirst {
+  color: var(--color-text-muted);
+  font-style: italic;
+  margin-block-start: var(--space-3);
+}
+
+.newspaper__standfirst p {
+  margin: 0;
+}
+
+/* Rows */
+.newspaper__row {
+  border-block-end: 1px solid var(--color-border);
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: 1fr;
+  padding-block-end: var(--space-6);
+}
+
+.newspaper__row:last-child {
+  border-block-end: none;
+}
+
+/* Articles */
+.newspaper__article {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.newspaper__row > .newspaper__article {
+  border-block-end: 1px solid var(--color-border);
+  padding-block-end: var(--space-4);
+}
+
+.newspaper__row > .newspaper__article:last-child {
+  border-block-end: none;
+  padding-block-end: 0;
+}
+
+/* Picture */
+.newspaper__figure {
+  display: none;
+  margin: 0;
+}
+
+.newspaper__image {
+  aspect-ratio: 16 / 9;
+  background-color: var(--color-bg-alt);
+  border: 1px solid var(--color-border);
+  display: block;
+  height: auto;
+  object-fit: cover;
+  width: 100%;
+}
+
+/* Kicker (category) */
+.newspaper__kicker {
+  color: var(--color-accent);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.newspaper__category {
+  color: inherit;
+  text-decoration: none;
+}
+
+.newspaper__category:hover {
+  color: var(--color-link-hover);
+  text-decoration: underline;
+}
+
+/* Headline */
+.newspaper__title {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-lg);
+  line-height: 1.15;
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+.newspaper__title a {
+  color: var(--color-heading);
+  text-decoration: none;
+}
+
+.newspaper__title a:hover {
+  color: var(--color-link-hover);
+  text-decoration: underline;
+}
+
+/* Lead article (middle column of the first row) */
+.newspaper__article--lead .newspaper__title {
+  font-size: var(--font-size-2xl);
+}
+
+.newspaper__article--lead .newspaper__description {
+  font-size: var(--font-size-base);
+}
+
+/* Outer articles of the lead row */
+.newspaper__article--lead-side .newspaper__title {
+  font-size: var(--font-size-lg);
+}
+
+/* Second row */
+.newspaper__article--feature .newspaper__title,
+.newspaper__article--feature-center .newspaper__title {
+  font-size: var(--font-size-xl);
+}
+
+.newspaper__article--feature .newspaper__description,
+.newspaper__article--feature-center .newspaper__description {
+  font-size: var(--font-size-base);
+}
+
+/* Description */
+.newspaper__description {
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  margin: 0;
+}
+
+/* Date and reading time */
+.newspaper__meta {
+  color: var(--color-text-muted);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: var(--font-size-sm);
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+}
+
+/* Wide screens: the newspaper grid */
+@media (min-width: 48rem) {
+  .newspaper__figure {
+    display: block;
+  }
+  .newspaper__masthead h1 {
+    font-size: var(--font-size-2xl);
+  }
+
+  .newspaper__row {
+    gap: var(--space-6);
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* The middle article of the lead row is the biggest one. */
+  .newspaper__row--lead {
+    grid-template-columns: 1fr 2fr 1fr;
+  }
+
+  /* Fewer than three articles: keep the columns even. */
+  .newspaper__row--lead.newspaper__row--compact {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .newspaper__row > .newspaper__article {
+    border-block-end: none;
+    padding-block-end: 0;
+  }
+
+  /* Column rules, like the columns of a newspaper page. */
+  .newspaper__row > .newspaper__article + .newspaper__article {
+    border-inline-start: 1px solid var(--color-border);
+    padding-inline-start: var(--space-4);
+  }
 }

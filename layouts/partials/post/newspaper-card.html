@@ -1,0 +1,46 @@
+{{- /* Newspaper card: one article inside the front page newspaper grid.
+       Expects a dict with:
+         "page" – the article to render
+         "row"  – row index (0 = lead, 1 = feature, 2+ = brief)
+         "col"  – column index (0 = left, 1 = middle, 2 = right)
+         "eager" – true when the picture is above the fold
+       Pictures: every article of the lead row, only the outer articles of the
+       feature row, none in the brief rows. */ -}}
+{{- $page := .page -}}
+{{- $row := .row -}}
+{{- $col := .col -}}
+{{- $eager := .eager | default false -}}
+{{- $variant := "brief" -}}
+{{- if eq $row 0 -}}
+  {{- if eq $col 1 }}{{ $variant = "lead" }}{{ else }}{{ $variant = "lead-side" }}{{ end -}}
+{{- end -}}
+{{- if eq $row 1 -}}
+  {{- if eq $col 1 }}{{ $variant = "feature-center" }}{{ else }}{{ $variant = "feature" }}{{ end -}}
+{{- end -}}
+{{- $showImage := or (eq $row 0) (and (eq $row 1) (ne $col 1)) -}}
+{{- $headingId := printf "newspaper-article-%s" $page.File.UniqueID -}}
+<article class="newspaper__article newspaper__article--{{ $variant }}" aria-labelledby="{{ $headingId }}">
+  {{- if $showImage }}
+    {{ partial "post/image.html" (dict "page" $page "eager" (and $eager (eq $row 0))) }}
+  {{- end }}
+  {{- with $page.GetTerms "categories" }}
+    <p class="newspaper__kicker">
+      {{- range $i, $term := . -}}
+        {{- if $i }}, {{ end -}}
+        <a class="newspaper__category" href="{{ $term.RelPermalink }}">{{ $term.LinkTitle }}</a>
+      {{- end -}}
+    </p>
+  {{- end }}
+  <h2 class="newspaper__title" id="{{ $headingId }}">
+    <a href="{{ $page.RelPermalink }}">{{ $page.LinkTitle }}</a>
+  </h2>
+  {{- with $page.Description }}
+    <p class="newspaper__description">{{ . }}</p>
+  {{- end }}
+  <p class="newspaper__meta">
+    <time datetime="{{ $page.Date.Format "2006-01-02" }}">{{ $page.Date.Format "2 January 2006" }}</time>
+    {{- if and $page.Site.Params.posts.showReadingTime $page.ReadingTime }}
+      <span class="newspaper__reading-time">{{ $page.ReadingTime }} min read</span>
+    {{- end }}
+  </p>
+</article>

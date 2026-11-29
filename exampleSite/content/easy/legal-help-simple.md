@@ -2,6 +2,7 @@
 title = "Free Legal Help: Easy Language"
 date = 2026-05-10T14:00:00Z
 description = "How to get free advice about housing or work problems."
+translationKey = "legal-clinic"
 tags = ["community"]
 categories = ["Easy Language"]
 +++

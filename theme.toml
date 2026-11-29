@@ -4,8 +4,8 @@ licenselink = "https://github.com/plural-activism/plural-hugo-newspaper-layout/b
 description = "A newspaper-style Hugo theme focused on accessibility and performance."
 homepage = "https://github.com/plural-activism/plural-hugo-newspaper-layout"
 tags = ["blog", "newspaper", "accessible", "responsive"]
-features = ["tags", "categories", "responsive"]
-min_version = "0.139.4"
+features = ["tags", "categories", "responsive", "multilingual"]
+min_version = "0.158.0"
 
 [author]
   name = "Plural Activism"

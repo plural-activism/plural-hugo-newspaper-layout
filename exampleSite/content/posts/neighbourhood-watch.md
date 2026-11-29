@@ -2,6 +2,9 @@
 title = "How to Start a Neighbourhood Watch"
 date = 2026-05-25T09:00:00Z
 description = "A step-by-step guide for residents who want to set up a safety network on their street."
+image = "images/neighbourhood-watch.svg"
+imageAlt = "Illustration of an eye"
+translationKey = "neighbourhood-watch"
 tags = ["community", "safety"]
 categories = ["Local"]
 +++

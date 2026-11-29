@@ -6,7 +6,7 @@
     <ul class="widget__list">
       {{- range . }}
         <li class="widget__item">
-          <a href="{{ .url | safeURL }}" class="widget__link" rel="noopener noreferrer">
+          <a href="{{ .url | safeURL }}" class="widget__link" rel="noreferrer">
             {{- .name -}}
           </a>
         </li>

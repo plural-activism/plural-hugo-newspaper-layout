@@ -1,11 +1,41 @@
 {{ define "main" }}
-  <h1>{{ .Site.Title }}</h1>
-  {{ with .Content }}
-    {{ . }}
-  {{ end }}
-  <ul>
-    {{- range .Site.RegularPages.ByDate.Reverse -}}
-      <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
-    {{- end -}}
-  </ul>
+  {{- /* Front page: newspaper layout. Three rows of three articles; the lead
+         row shows a picture on every article, the second row only on the outer
+         articles. The row count is driven by params.frontPage.perPage. */ -}}
+  {{- $perPage := .Site.Params.frontPage.perPage | default 9 -}}
+  {{- if lt $perPage 1 }}{{ $perPage = 9 }}{{ end -}}
+  {{- $paginator := .Paginator $perPage -}}
+  {{- $total := len $paginator.Pages -}}
+  {{- /* Only the pictures of the first page are above the fold. The pictures
+         of the following pages are loaded lazily. */ -}}
+  {{- $firstPage := eq $paginator.PageNumber 1 -}}
+  <div class="frontpage">
+    <section class="newspaper" aria-labelledby="frontpage-heading">
+      <header class="newspaper__masthead">
+        <h1 id="frontpage-heading">{{ .Site.Title }}</h1>
+        {{- with .Content }}
+          <div class="newspaper__standfirst">{{ . }}</div>
+        {{- end }}
+      </header>
+
+      {{- range $i, $article := $paginator.Pages -}}
+        {{- $row := div $i 3 -}}
+        {{- $col := mod $i 3 -}}
+        {{- $rowClass := "brief" -}}
+        {{- if eq $row 0 }}{{ $rowClass = "lead" }}{{ end -}}
+        {{- if eq $row 1 }}{{ $rowClass = "feature" }}{{ end -}}
+        {{- if eq $col 0 }}
+          <div class="newspaper__row newspaper__row--{{ $rowClass }}{{ if lt $total 3 }} newspaper__row--compact{{ end }}">
+        {{- end -}}
+        {{ partial "post/newspaper-card.html" (dict "page" $article "row" $row "col" $col "eager" $firstPage) }}
+        {{- if or (eq $col 2) (eq $i (sub $total 1)) }}
+          </div>
+        {{- end -}}
+      {{- end }}
+    </section>
+
+    {{ partial "pagination.html" . }}
+
+    {{ partial "sidebar.html" . }}
+  </div>
 {{ end }}

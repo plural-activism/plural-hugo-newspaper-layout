@@ -1,6 +1,7 @@
 {{- /* Easy-language badge.
        Renders when params.easyLanguage.showBadge is true.
+       The visible text is the accessible name – no ARIA needed.
        Pass the page context (.) */ -}}
 {{- if .Site.Params.easyLanguage.showBadge }}
-  <span class="easy-badge" aria-label="Easy language">Easy language</span>
+  <span class="easy-badge">Easy language</span>
 {{- end }}

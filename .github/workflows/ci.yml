@@ -1,0 +1,87 @@
+# Continuous integration for the theme.
+#
+# The workflow builds the example site and runs the checks of the repository:
+# the accessibility checks (ACCESSIBILITY.md) and the performance budgets
+# (PERFORMANCE.md). Everything runs with the standard library of Python 3 –
+# the repository has no JavaScript toolchain.
+#
+# The remaining parts of the quality gates (link validation, Lighthouse,
+# scheduled WebPageTest) are planned as a separate step.
+
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: '0.169.0'
+          extended: false
+
+      - name: Build the example site
+        run: hugo --source exampleSite --minify --destination /tmp/build --cleanDestinationDir
+
+      - name: Check the build
+        run: |
+          pages=$(find /tmp/build -name '*.html' | wc -l)
+          echo "built $pages pages"
+          test "$pages" -gt 0
+
+  accessibility:
+    name: Accessibility
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: '0.169.0'
+          extended: false
+
+      - name: Build the example site
+        run: hugo --source exampleSite --minify --destination /tmp/build
+
+      - name: Structure of the generated pages
+        run: python3 scripts/a11y-check.py /tmp/build
+
+      - name: Contrast of the colour schemes
+        run: python3 scripts/contrast-check.py
+
+      - name: Keyboard, focus and skip link
+        run: python3 scripts/keyboard-check.py /tmp/build
+
+  performance:
+    name: Performance budgets
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: '0.169.0'
+          extended: false
+
+      - name: Check the performance budgets
+        run: python3 scripts/perf-check.py

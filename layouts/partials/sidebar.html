@@ -1,5 +1,6 @@
 {{- /* Sidebar: renders widgets in the order defined by params.widgets.sidebar.
-       Allowed widget IDs: toc, social_links, recent_posts, category_posts, fixed_links.
+       Allowed widget IDs: toc, social_links, recent_posts, category_posts,
+       fixed_links, language_switcher.
        Pass the page context (.) so each widget has full access to the current page. */ -}}
 {{- $widgets := .Site.Params.widgets.sidebar }}
 {{- with $widgets }}
@@ -15,6 +16,8 @@
         {{ partial "widgets/category-posts.html" $ }}
       {{- else if eq . "fixed_links" }}
         {{ partial "widgets/fixed-links.html" $ }}
+      {{- else if eq . "language_switcher" }}
+        {{ partial "widgets/language-switcher.html" $ }}
       {{- end }}
     {{- end }}
   </aside>

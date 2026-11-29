@@ -2,6 +2,9 @@
 title = "Campaign Calls for Better Night Buses"
 date = 2026-05-22T12:00:00Z
 description = "Residents ask for safer, more frequent late-night transport."
+image = "images/public-transport-campaign.svg"
+imageAlt = "Illustration of a city bus"
+translationKey = "public-transport-campaign"
 tags = ["transport", "safety"]
 categories = ["Campaigns"]
 

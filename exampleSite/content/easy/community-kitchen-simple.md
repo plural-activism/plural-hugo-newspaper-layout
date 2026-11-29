@@ -2,6 +2,7 @@
 title = "Community Kitchen: Easy Language"
 date = 2026-05-20T09:00:00Z
 description = "What is the community kitchen and how can you join?"
+translationKey = "community-kitchen"
 tags = ["community"]
 categories = ["Easy Language"]
 +++

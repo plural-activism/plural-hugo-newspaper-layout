@@ -12,7 +12,10 @@
         <li class="terms-list__item">
           <a href="{{ .Page.RelPermalink }}" class="terms-list__link">
             {{ .Page.LinkTitle }}
-            <span class="terms-list__count" aria-label="{{ .Count }} posts">({{ .Count }})</span>
+            {{- /* The visible number is hidden from assistive technology; the
+                   count is announced through the visually hidden text below. */ -}}
+            <span class="terms-list__count" aria-hidden="true">({{ .Count }})</span>
+            <span class="visually-hidden">{{ .Count }} posts</span>
           </a>
         </li>
       {{- end }}

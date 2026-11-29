@@ -2,6 +2,7 @@
 title = "Night Buses: Easy Language"
 date = 2026-05-23T08:00:00Z
 description = "Simple explanation of why more night buses are needed."
+translationKey = "public-transport-campaign"
 tags = ["transport"]
 categories = ["Easy Language"]
 +++

@@ -10,6 +10,31 @@ This theme is licensed under the GNU Affero General Public License v3.0 or later
 
 Please read [`CONTRIBUTING.md`](CONTRIBUTING.md) before opening a pull request.
 
+## Accessibility
+
+The theme targets [WCAG 2.1 Level AA](https://www.w3.org/TR/WCAG21/).
+[`ACCESSIBILITY.md`](ACCESSIBILITY.md) documents how the baseline is
+implemented, the checklist against the success criteria, the manual test
+matrix and the known limitations.
+
+## Performance
+
+The theme ships **without JavaScript** and loads every resource from its own
+server. [`PERFORMANCE.md`](PERFORMANCE.md) documents the measurement
+methodology, the budgets and how they are enforced.
+
+Three scripts verify the parts that can be checked automatically (Python 3,
+no third party dependencies):
+
+```bash
+python3 scripts/a11y-check.py        # structure of the generated pages
+python3 scripts/contrast-check.py    # contrast of the colour schemes
+python3 scripts/keyboard-check.py    # keyboard, focus and skip link (headless Chromium)
+python3 scripts/perf-check.py        # performance budgets (bytes and response time)
+```
+
+The same checks run in continuous integration (`.github/workflows/ci.yml`).
+
 ## Features
 
 - **General**
@@ -20,12 +45,16 @@ Please read [`CONTRIBUTING.md`](CONTRIBUTING.md) before opening a pull request.
   - Responsive design
   - Clean and simple layout
 - **Accessibility**
-  - The theme is designed to be accessible to all users, including those with disabilities. It follows the [WCAG 2.1 guidelines](https://www.w3.org/TR/WCAG21/) and has been tested with screen readers and other assistive technologies.
+  - The theme follows the WCAG 2.1 AA baseline: landmarks, a skip link, keyboard navigation and a visible focus indicator in all three colour schemes.
+  - The theme works completely without JavaScript.
   - Three color schemes (light, dark, high contrast)
   - Support for keyboard navigation
-  - ARIA roles and attributes for improved accessibility
+  - ARIA is only used where HTML has no equivalent
   - Support for "easy language" content
+  - The baseline, the checklist, the test matrix and the known limitations are documented in [`ACCESSIBILITY.md`](ACCESSIBILITY.md).
 - **Layout features**
+  - Newspaper-style front page: three rows of three articles with pictures, headline, category and description
+  - Multilingual: every page can have translations (easy language included), switchable via a sidebar widget
   - Multiple layout options (list, grid, masonry)
   - Supports both static sites and blog posts
   - Dedicated landing page template
@@ -39,6 +68,19 @@ Please read [`CONTRIBUTING.md`](CONTRIBUTING.md) before opening a pull request.
   - Uses Lighthouse for performance and accessibility testing
   - Uses WebPageTest for performance testing
   - Uses Dependabot for dependency management and security updates
+
+### Developer setup
+
+The checks of the repository run with the standard library of Python 3 – there
+is no JavaScript toolchain:
+
+```bash
+hugo --source exampleSite --minify --destination /tmp/build   # build
+python3 scripts/a11y-check.py /tmp/build                      # accessibility
+python3 scripts/contrast-check.py                             # accessibility
+python3 scripts/keyboard-check.py /tmp/build                  # accessibility
+python3 scripts/perf-check.py                                 # performance budgets
+```
 
 ## Installation
 
@@ -57,3 +99,76 @@ To install the Plural Newspaper theme, follow these steps:
     ```
 
 3. Customize the theme by editing the `config.toml` file and adding your content to the `content` directory.
+
+## Front page
+
+The front page (`layouts/index.html`) renders a newspaper layout: three rows of three
+articles. The first row shows a picture on every article and puts the biggest headline in
+the middle column, the second row shows pictures on the outer articles only, the third row
+is text only. Below `48rem` the front page turns into a plain list with title, category and
+description.
+
+```toml
+[params.frontPage]
+  # Articles per front page – three rows of three articles.
+  perPage = 9
+```
+
+Pictures are taken from the `image` front matter key. It may point to a page resource
+(a page bundle), to an asset of the site or the theme, or to a plain URL. `imageAlt`
+holds the alternative text; an empty value marks the picture as decorative. Articles
+without an `image` key use the theme placeholder `assets/images/placeholder.svg`.
+
+```toml
++++
+title = "Community Kitchen Opens on Weekends"
+description = "Neighbors organize shared meals and mutual support every weekend."
+image = "images/community-kitchen.svg"
+imageAlt = "Illustration of plates on a shared table"
++++
+```
+
+## Multilingual
+
+The theme uses [Hugo's multilingual mode](https://gohugo.io/content-management/multilingual/).
+Every page can have translations, and readers can switch between them with the
+**language switcher** widget in the sidebar (`language_switcher` in
+`params.widgets.sidebar`).
+
+Configure the languages in your site configuration:
+
+```toml
+defaultContentLanguage = "en"
+
+[languages]
+  [languages.en]
+    label = "English"
+    locale = "en-us"
+    weight = 1
+
+  [languages.de]
+    label = "Deutsch"
+    locale = "de-de"
+    weight = 2
+```
+
+Translations are grouped by Hugo:
+
+- by file name — `content/posts/community-kitchen.md` and
+  `content/posts/community-kitchen.de.md` are translations of each other
+- by the `translationKey` front matter — use it to link the easy-language
+  version of a text to its regular wording:
+
+```toml
++++
+title = "Community Kitchen: Easy Language"
+translationKey = "community-kitchen"
++++
+```
+
+The switcher lists the translations of the current page. If a page has no
+translation, the widget links to the matching page, its section or the home page
+of the other language. The label of the easy-language version is configurable
+with `params.easyLanguage.label`, the section that holds the easy-language
+versions with `params.easyLanguage.section`.
+

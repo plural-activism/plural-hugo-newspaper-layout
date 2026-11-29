@@ -1,53 +1,59 @@
-{{- /* Share links: config-driven, no JavaScript required */ -}}
+{{- /* Share links: config-driven, no JavaScript required.
+       The share targets use query strings. The separators ("?", "=", "&")
+       are literal text; the values are escaped by the template engine, so
+       that titles and URLs stay intact.
+       Links that open a new tab carry a hidden hint, so that screen reader
+       users are told about the new window. */ -}}
 {{- if .Site.Params.social.share.enable }}
   {{- $networks := .Site.Params.social.share.networks }}
-  {{- $encodedURL := .Permalink }}
-  {{- $encodedTitle := .Title }}
+  {{- $url := .Permalink }}
+  {{- $title := .Title }}
   <section class="post-share" aria-labelledby="share-heading">
     <h2 id="share-heading">Share this post</h2>
     <ul class="share-links">
       {{- range $networks }}
+        {{- $network := . }}
         {{- if eq . "mastodon" }}
           <li>
-            <a href="https://mastodon.social/share?text={{ $encodedTitle | urlize }}%20{{ $encodedURL | urlize }}"
-               rel="noopener noreferrer"
+            <a href="https://mastodon.social/share?text={{ $title }}%20{{ $url }}"
+               class="share-link share-link--{{ $network }}"
                target="_blank"
-               class="share-link share-link--mastodon">
-              Share on Mastodon
+               rel="noopener noreferrer">
+              Share on Mastodon <span class="visually-hidden">(opens in a new tab)</span>
             </a>
           </li>
         {{- else if eq . "email" }}
           <li>
-            <a href="mailto:?subject={{ $encodedTitle | urlize }}&amp;body={{ $encodedURL | urlize }}"
-               class="share-link share-link--email">
+            <a href="mailto:?subject={{ $title }}&amp;body={{ $url }}"
+               class="share-link share-link--{{ $network }}">
               Share via Email
             </a>
           </li>
         {{- else if eq . "x" }}
           <li>
-            <a href="https://x.com/intent/tweet?text={{ $encodedTitle | urlize }}&amp;url={{ $encodedURL | urlize }}"
-               rel="noopener noreferrer"
+            <a href="https://x.com/intent/tweet?text={{ $title }}&amp;url={{ $url }}"
+               class="share-link share-link--{{ $network }}"
                target="_blank"
-               class="share-link share-link--x">
-              Share on X
+               rel="noopener noreferrer">
+              Share on X <span class="visually-hidden">(opens in a new tab)</span>
             </a>
           </li>
         {{- else if eq . "facebook" }}
           <li>
-            <a href="https://www.facebook.com/sharer/sharer.php?u={{ $encodedURL | urlquery }}"
-               rel="noopener noreferrer"
+            <a href="https://www.facebook.com/sharer/sharer.php?u={{ $url }}"
+               class="share-link share-link--{{ $network }}"
                target="_blank"
-               class="share-link share-link--facebook">
-              Share on Facebook
+               rel="noopener noreferrer">
+              Share on Facebook <span class="visually-hidden">(opens in a new tab)</span>
             </a>
           </li>
         {{- else if eq . "linkedin" }}
           <li>
-            <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ $encodedURL | urlize }}"
-               rel="noopener noreferrer"
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ $url }}"
+               class="share-link share-link--{{ $network }}"
                target="_blank"
-               class="share-link share-link--linkedin">
-              Share on LinkedIn
+               rel="noopener noreferrer">
+              Share on LinkedIn <span class="visually-hidden">(opens in a new tab)</span>
             </a>
           </li>
         {{- end }}
