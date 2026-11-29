@@ -1,7 +1,168 @@
-<!doctype html><html lang=en-us><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Plural Newspaper Example Site</title><link rel=alternate hreflang=de-de href=/de/><link rel=alternate type=application/rss+xml href=https://example.org/index.xml title="Plural Newspaper Example Site"><link rel=stylesheet href=/css/main.min.4cd2c9e29aa501754a3fc2c933f4694cd1620b24358a4eca63a05eb3428ec69f.css><meta name=generator content="Hugo 0.169.0"></head><body><a class=skip-link href=#main-content>Skip to main content</a><header><div><a href=/>Systemrelevant</a></div><nav aria-label=Primary><ul><li><a href=/ aria-current=page>Home</a></li><li><a href=/posts/>Posts</a></li><li><a href=/easy/>Easy Language</a></li></ul></nav></header><main id=main-content tabindex=-1><div class=frontpage><section class=newspaper aria-labelledby=frontpage-heading><header class=newspaper__masthead><h1 id=frontpage-heading>Plural Newspaper Example Site</h1><div class=newspaper__standfirst><p>This example site demonstrates baseline content and configuration for the theme.</p></div></header><div class="newspaper__row newspaper__row--lead newspaper__row--compact"><article class="newspaper__article newspaper__article--lead-side" aria-labelledby=newspaper-article-6083a88ee3411b0d17ce02d738f69d47><figure class=newspaper__figure><img class=newspaper__image src=/images/placeholder.svg alt loading=lazy decoding=async></figure><h2 class=newspaper__title id=newspaper-article-6083a88ee3411b0d17ce02d738f69d47><a href=/about/>About</a></h2><p class=newspaper__description>About the Plural Newspaper example site.</p><p class=newspaper__meta><time datetime=2026-01-01>1 January 2026</time>
-<span class=newspaper__reading-time>1 min read</span></p></article></div></section><nav class=pagination aria-label="Page navigation"><ul class=pagination__list><li class="pagination__item pagination__item--prev"><a href=/ rel=prev class=pagination__link>Previous</a></li><li class=pagination__item><a href=/ class=pagination__link>1</a></li><li class="pagination__item pagination__item--current"><span class="pagination__link pagination__link--current" aria-current=page>2</span></li></ul></nav><aside class=sidebar aria-label=Sidebar><aside class="widget widget--language-switcher" aria-labelledby=language-switcher-heading><h2 id=language-switcher-heading class=widget__title>Language</h2><ul class="widget__list widget__list--languages"><li class="widget__item widget__item--language widget__item--current"><span class="language-option language-option--current" aria-current=true>English</span></li><li class="widget__item widget__item--language"><a class=language-option href=/de/ lang=de-de>Deutsch</a></li></ul></aside><aside class="widget widget--social-links" aria-labelledby=social-links-heading><h2 id=social-links-heading class=widget__title>Follow us</h2><ul class=widget__list><li class=widget__item><a href=https://example.org/@plural class=widget__link rel=noreferrer>Mastodon</a></li><li class=widget__item><a href=https://github.com/plural-activism class=widget__link rel=noreferrer>GitHub</a></li></ul></aside><aside class="widget widget--recent-posts" aria-labelledby=recent-posts-heading><h2 id=recent-posts-heading class=widget__title>Recent posts</h2><ul class=widget__list><li class=widget__item><a href=/posts/neighbourhood-watch/ class=widget__link>How to Start a Neighbourhood Watch</a>
-<span class=widget__date><time datetime=2026-05-25>25 May 2026</time></span></li><li class=widget__item><a href=/posts/public-transport-campaign/ class=widget__link>Campaign Calls for Better Night Buses</a>
-<span class=widget__date><time datetime=2026-05-22>22 May 2026</time></span></li><li class=widget__item><a href=/posts/community-kitchen/ class=widget__link>Community Kitchen Opens on Weekends</a>
-<span class=widget__date><time datetime=2026-05-20>20 May 2026</time></span></li><li class=widget__item><a href=/posts/cycling-petition/ class=widget__link>Cycling Infrastructure Petition Reaches 5000 Signatures</a>
-<span class=widget__date><time datetime=2026-05-18>18 May 2026</time></span></li><li class=widget__item><a href=/posts/repair-cafe/ class=widget__link>Repair Café Expands to Second Location</a>
-<span class=widget__date><time datetime=2026-05-15>15 May 2026</time></span></li></ul></aside><aside class="widget widget--fixed-links" aria-labelledby=fixed-links-heading><h2 id=fixed-links-heading class=widget__title>Links</h2><ul class=widget__list><li class=widget__item><a href=/accessibility/ class=widget__link>Accessibility statement</a></li><li class=widget__item><a href=https://example.org/contact class=widget__link>Contact</a></li></ul></aside></aside></div></main><footer><nav aria-label="Footer fixed links"><ul><li><a href=/accessibility/>Accessibility statement</a></li><li><a href=https://example.org/contact>Contact</a></li></ul></nav><nav aria-label="Footer menu"><ul><li><a href=https://example.org/imprint>Imprint</a></li></ul></nav></footer></body></html>
+<!doctype html>
+<html lang="en-us">
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Plural Newspaper Example Site</title>
+        <link rel="alternate" hreflang="de-de" href="/de/">
+      <link rel="alternate" type="application/rss&#43;xml" href="http://localhost:1313/index.xml" title="Plural Newspaper Example Site">
+    <link rel="stylesheet" href="/css/main.min.4cd2c9e29aa501754a3fc2c933f4694cd1620b24358a4eca63a05eb3428ec69f.css">
+  	<meta name="generator" content="Hugo 0.169.0">
+</head>
+  <body><a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header>
+  <div><a href="/">Systemrelevant</a></div>
+  <nav aria-label="Primary">
+  <ul><li>
+        <a href="/" aria-current="page">Home</a>
+      </li><li>
+        <a href="/posts/">Posts</a>
+      </li><li>
+        <a href="/easy/">Easy Language</a>
+      </li></ul>
+</nav>
+
+  
+</header>
+
+    <main id="main-content" tabindex="-1">
+      <div class="frontpage">
+    <section class="newspaper" aria-labelledby="frontpage-heading">
+      <header class="newspaper__masthead">
+        <h1 id="frontpage-heading">Plural Newspaper Example Site</h1>
+          <div class="newspaper__standfirst"><p>This example site demonstrates baseline content and configuration for the theme.</p>
+</div>
+      </header>
+          <div class="newspaper__row newspaper__row--lead newspaper__row--compact"><article class="newspaper__article newspaper__article--lead-side" aria-labelledby="newspaper-article-6083a88ee3411b0d17ce02d738f69d47">
+    
+  <figure class="newspaper__figure">
+    <img class="newspaper__image" src="/images/placeholder.svg" alt="" loading="lazy" decoding="async">
+  </figure>
+
+  <h2 class="newspaper__title" id="newspaper-article-6083a88ee3411b0d17ce02d738f69d47">
+    <a href="/about/">About</a>
+  </h2>
+    <p class="newspaper__description">About the Plural Newspaper example site.</p>
+  <p class="newspaper__meta">
+    <time datetime="2026-01-01">1 January 2026</time>
+      <span class="newspaper__reading-time">1 min read</span>
+  </p>
+</article>
+
+          </div>
+    </section>
+
+    
+    <nav class="pagination" aria-label="Page navigation">
+      <ul class="pagination__list">
+          <li class="pagination__item pagination__item--prev">
+            <a href="/" rel="prev" class="pagination__link">Previous</a>
+          </li>
+          <li class="pagination__item">
+              <a href="/" class="pagination__link">1</a>
+          </li>
+          <li class="pagination__item pagination__item--current">
+              <span class="pagination__link pagination__link--current" aria-current="page">2</span>
+          </li>
+      </ul>
+    </nav>
+
+
+    
+  <aside class="sidebar" aria-label="Sidebar">
+        <aside class="widget widget--language-switcher" aria-labelledby="language-switcher-heading">
+    <h2 id="language-switcher-heading" class="widget__title">Language</h2>
+    <ul class="widget__list widget__list--languages"><li class="widget__item widget__item--language widget__item--current">
+            <span class="language-option language-option--current" aria-current="true">English</span>
+        </li><li class="widget__item widget__item--language"><a class="language-option" href="/de/" lang="de-de">Deutsch</a>
+        </li>
+    </ul>
+  </aside>
+        
+
+        
+  <aside class="widget widget--social-links" aria-labelledby="social-links-heading">
+    <h2 id="social-links-heading" class="widget__title">Follow us</h2>
+    <ul class="widget__list">
+        <li class="widget__item">
+          <a href="https://example.org/@plural" class="widget__link" rel="noreferrer">Mastodon</a>
+        </li>
+        <li class="widget__item">
+          <a href="https://github.com/plural-activism" class="widget__link" rel="noreferrer">GitHub</a>
+        </li>
+    </ul>
+  </aside>
+
+        
+  <aside class="widget widget--recent-posts" aria-labelledby="recent-posts-heading">
+    <h2 id="recent-posts-heading" class="widget__title">Recent posts</h2>
+    <ul class="widget__list">
+        <li class="widget__item">
+          <a href="/posts/neighbourhood-watch/" class="widget__link">How to Start a Neighbourhood Watch</a>
+          <span class="widget__date">
+            <time datetime="2026-05-25">25 May 2026</time>
+          </span>
+        </li>
+        <li class="widget__item">
+          <a href="/posts/public-transport-campaign/" class="widget__link">Campaign Calls for Better Night Buses</a>
+          <span class="widget__date">
+            <time datetime="2026-05-22">22 May 2026</time>
+          </span>
+        </li>
+        <li class="widget__item">
+          <a href="/posts/community-kitchen/" class="widget__link">Community Kitchen Opens on Weekends</a>
+          <span class="widget__date">
+            <time datetime="2026-05-20">20 May 2026</time>
+          </span>
+        </li>
+        <li class="widget__item">
+          <a href="/posts/cycling-petition/" class="widget__link">Cycling Infrastructure Petition Reaches 5000 Signatures</a>
+          <span class="widget__date">
+            <time datetime="2026-05-18">18 May 2026</time>
+          </span>
+        </li>
+        <li class="widget__item">
+          <a href="/posts/repair-cafe/" class="widget__link">Repair Café Expands to Second Location</a>
+          <span class="widget__date">
+            <time datetime="2026-05-15">15 May 2026</time>
+          </span>
+        </li>
+    </ul>
+  </aside>
+
+        
+
+        
+  <aside class="widget widget--fixed-links" aria-labelledby="fixed-links-heading">
+    <h2 id="fixed-links-heading" class="widget__title">Links</h2>
+    <ul class="widget__list">
+        <li class="widget__item">
+          <a href="/accessibility/" class="widget__link">Accessibility statement</a>
+        </li>
+        <li class="widget__item">
+          <a href="https://example.org/contact" class="widget__link">Contact</a>
+        </li>
+    </ul>
+  </aside>
+
+  </aside>
+
+  </div>
+
+    </main>
+    <footer>
+  
+    <nav aria-label="Footer fixed links">
+      <ul><li><a href="/accessibility/">Accessibility statement</a></li><li><a href="https://example.org/contact">Contact</a></li></ul>
+    </nav>
+  
+  
+    <nav aria-label="Footer menu">
+      <ul><li><a href="https://example.org/imprint">Imprint</a></li></ul>
+    </nav>
+  
+</footer>
+
+  </body>
+</html>
