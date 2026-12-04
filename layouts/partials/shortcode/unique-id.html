@@ -1,0 +1,13 @@
+{{- /* Returns an id that is unique on the current page.
+       Expects a dict with:
+         "page"   – the page the shortcode is rendered on
+         "prefix" – the name part of the id (e.g. "callout")
+       The counter lives in the store of the page, so every shortcode of a
+       page gets its own number and the ids of a page never collide. */ -}}
+{{- $page := .page -}}
+{{- $prefix := .prefix | default "shortcode" -}}
+{{- $number := 0 -}}
+{{- with $page.Store.Get "shortcode-id" }}{{ $number = . }}{{ end -}}
+{{- $number = add $number 1 -}}
+{{- $page.Store.Set "shortcode-id" $number -}}
+{{- return (printf "%s-%d" $prefix $number) -}}

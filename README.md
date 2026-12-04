@@ -59,7 +59,7 @@ The same checks run in continuous integration (`.github/workflows/ci.yml`).
   - Supports both static sites and blog posts
   - Dedicated landing page template
   - Customizable header and footer
-  - Support for custom widgets and shortcodes
+  - Support for custom widgets and for shortcodes (boxes, summaries, pictures with a caption, definitions, dates, prominent links, tables)
   - Built-in support for social media sharing
 - **Developer Features**
   - Uses Github Actions for continuous integration, testing and deployment
@@ -171,4 +171,30 @@ translation, the widget links to the matching page, its section or the home page
 of the other language. The label of the easy-language version is configurable
 with `params.easyLanguage.label`, the section that holds the easy-language
 versions with `params.easyLanguage.section`.
+
+## Shortcodes
+
+The theme comes with shortcodes for the elements that keep coming back in the
+articles of an information site:
+
+| Shortcode | Purpose |
+|---|---|
+| `callout` | A box for a note, a tip, a warning or an important information |
+| `summary` | The "in short" box at the top of an article |
+| `figure` | A picture in the text with a caption and a credit |
+| `term` | An explanation of a word where the word is used |
+| `event` | The date, the time and the place of an event |
+| `button` | A prominent link, for example to a form |
+| `table` | A table of values with a caption |
+
+```text
+{{< callout type="warning" title="Deadline" >}}
+The comments have to be sent **before 15 June 2026**.
+{{< /callout >}}
+```
+
+The shortcodes render semantic HTML, work without JavaScript and are
+documented with examples in [`SHORTCODES.md`](SHORTCODES.md). The example
+site shows every shortcode on the page
+[/shortcodes/](https://example.org/shortcodes/).
 

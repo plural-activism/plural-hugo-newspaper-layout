@@ -1,0 +1,22 @@
+{{- /* Summary: the "in short" box at the top of an article.
+
+       Usage:
+         {{< summary title="In short" >}}
+         The petition has 5000 signatures. The council discusses it on
+         12 June 2026.
+         {{< /summary >}}
+
+       Parameters:
+         title – the heading of the box ("In short" by default)
+
+       The title is a heading of level two, so that the box appears in the
+       outline of the article. The box is a "note" – additional information
+       for the article, not a region of its own. */ -}}
+{{- $title := .Get "title" | default "In short" -}}
+{{- $id := partial "shortcode/unique-id.html" (dict "page" .Page "prefix" "summary") -}}
+<aside class="content-summary" role="note" aria-labelledby="{{ $id }}">
+  <h2 class="content-summary__title" id="{{ $id }}">{{ $title }}</h2>
+  <div class="content-summary__body">
+    {{- .Inner | .Page.RenderString -}}
+  </div>
+</aside>

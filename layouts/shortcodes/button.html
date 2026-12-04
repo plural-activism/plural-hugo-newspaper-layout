@@ -1,0 +1,27 @@
+{{- /* Button: a prominent link, for example to a form or a download.
+
+       Usage:
+         {{< button href="https://example.org/petition.pdf" >}}
+         Download the petition
+         {{< /button >}}
+
+       Parameters:
+         href     – the target of the link (required); the first positional
+                    parameter works as well
+         external – true opens the link in a new tab
+         label    – the text of the link, if the inner text should not be used
+
+       The button is a link and not a form control: it navigates to another
+       page. A link that opens a new tab carries a hint for screen reader
+       users. */ -}}
+{{- $href := .Get "href" | default (.Get 0) -}}
+{{- if not $href -}}
+  {{- errorf "shortcode button: the parameter \"href\" is missing" -}}
+{{- end -}}
+{{- $external := eq (.Get "external" | default "false" | lower) "true" -}}
+{{- $label := .Get "label" -}}
+{{- $text := $label | default (trim (.Inner) "\n\r\t ") -}}
+{{- if not $text -}}
+  {{- errorf "shortcode button: the link has no text - write the text between the shortcode tags or use the parameter \"label\"" -}}
+{{- end -}}
+<a class="content-button" href="{{ $href }}"{{ if $external }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ $text }}{{ if $external }} <span class="visually-hidden">(opens in a new tab)</span>{{ end }}</a>

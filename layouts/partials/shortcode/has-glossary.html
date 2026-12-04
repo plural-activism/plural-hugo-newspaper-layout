@@ -1,0 +1,12 @@
+{{- /* Returns true when the page renders the glossary section.
+       Expects a page context (.).
+       The glossary is part of the post template (layouts/_default/single.html).
+       It is not rendered on the easy-language pages, on the static pages
+       ("layout = page") or when params.posts.showGlossary is off. */ -}}
+{{- $page := . -}}
+{{- $easySection := $page.Site.Params.easyLanguage.section | default "easy" -}}
+{{- $show := false -}}
+{{- if and $page.Site.Params.posts.showGlossary (eq $page.Kind "page") (ne $page.Section $easySection) (ne $page.Layout "page") -}}
+  {{- $show = true -}}
+{{- end -}}
+{{- return $show -}}

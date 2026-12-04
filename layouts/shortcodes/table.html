@@ -1,0 +1,33 @@
+{{- /* Table: a table with a caption and column headers.
+
+       Usage:
+         {{< table caption="Opening hours" >}}
+         | Day | Time |
+         | --- | --- |
+         | Monday | 9:00 – 12:00 |
+         {{< /table >}}
+
+       Parameters:
+         caption – the caption of the table (recommended)
+
+       A Markdown table has neither a caption nor a scope for the column
+       headers. The shortcode adds both: the caption becomes the first child
+       of the table, the column headers get the scope "col".
+
+       The content of the shortcode is rendered as Markdown, so a table is
+       written with the pipe syntax of Markdown. It must hold exactly one
+       table. */ -}}
+{{- $caption := "" -}}
+{{- with .Get "caption" -}}
+  {{- $caption = printf "<caption>%s</caption>" (. | htmlEscape) -}}
+{{- end -}}
+{{- $table := .Inner | .Page.RenderString -}}
+{{- $tables := findRE "<table" $table -}}
+{{- if not $tables -}}
+  {{- errorf "shortcode table: the content does not contain a Markdown table" -}}
+{{- else if gt (len $tables) 1 -}}
+  {{- errorf "shortcode table: the content contains more than one table - use one shortcode per table" -}}
+{{- end -}}
+{{- $table = replace $table "<th>" `<th scope="col">` -}}
+{{- $table = replace $table "<table>" (printf `<table class="content-table">%s` $caption) -}}
+{{- $table | safeHTML -}}

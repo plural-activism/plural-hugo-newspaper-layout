@@ -1,10 +1,11 @@
-{{- /* Glossary section: renders glossary terms from front matter */ -}}
+{{- /* Glossary section: renders glossary terms from front matter.
+       Every term gets an id, so that the "term" shortcode can link to it. */ -}}
 {{- with .Params.glossary }}
   <section class="post-glossary" aria-labelledby="glossary-heading">
     <h2 id="glossary-heading">Glossary</h2>
     <dl>
       {{- range . }}
-        <dt>{{ .term }}</dt>
+        <dt id="glossary-{{ anchorize .term }}">{{ .term }}</dt>
         <dd>{{ .definition }}</dd>
       {{- end }}
     </dl>

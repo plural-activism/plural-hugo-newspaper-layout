@@ -1,0 +1,33 @@
+{{- /* Callout: a box for a note, a tip, a warning or an important
+       information.
+
+       Usage:
+         {{< callout type="warning" title="Deadline" >}}
+         The feedback has to be sent before 15 June 2026.
+         {{< /callout >}}
+
+       Parameters:
+         type  – note (default), tip, warning or important
+         title – an optional second line, e.g. "Deadline"
+         label – replaces the visible label of the type
+
+       The box is a "note": it is additional information for the article and
+       not a region of its own. The label is visible text, so the meaning of
+       the box does not depend on the colour. */ -}}
+{{- $type := .Get "type" | default "note" | lower -}}
+{{- $types := slice "note" "tip" "warning" "important" -}}
+{{- if not (in $types $type) -}}
+  {{- errorf "shortcode callout: unknown type %q - use one of %s" $type (delimit $types ", ") -}}
+{{- end -}}
+{{- $labels := dict "note" "Note" "tip" "Tip" "warning" "Warning" "important" "Important" -}}
+{{- $label := .Get "label" | default (index $labels $type) -}}
+{{- $id := partial "shortcode/unique-id.html" (dict "page" .Page "prefix" "callout") -}}
+<aside class="content-callout content-callout--{{ $type }}" role="note" aria-labelledby="{{ $id }}">
+  <p class="content-callout__label" id="{{ $id }}">{{ $label }}</p>
+  {{- with .Get "title" }}
+    <p class="content-callout__title">{{ . }}</p>
+  {{- end }}
+  <div class="content-callout__body">
+    {{- .Inner | .Page.RenderString -}}
+  </div>
+</aside>

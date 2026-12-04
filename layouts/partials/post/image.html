@@ -14,32 +14,15 @@
 {{- $src := "" -}}
 {{- with $page.Params.image }}{{ $src = . }}{{ end -}}
 {{- $alt := $page.Params.imageAlt | default "" -}}
-{{- $url := "" -}}
-{{- $width := 0 -}}
-{{- $height := 0 -}}
-{{- with $src -}}
-  {{- $name := . -}}
-  {{- $res := "" -}}
-  {{- with $page.Resources }}{{ $res = .GetMatch $name }}{{ end -}}
-  {{- if not $res }}{{ $res = resources.Get $name }}{{ end -}}
-  {{- if $res -}}
-    {{- $url = $res.RelPermalink -}}
-    {{- if reflect.IsImageResourceProcessable $res -}}
-      {{- $width = $res.Width -}}
-      {{- $height = $res.Height -}}
-    {{- end -}}
-  {{- else if or (hasPrefix $name "http://") (hasPrefix $name "https://") (hasPrefix $name "//") -}}
-    {{- $url = $name | safeURL -}}
-  {{- else -}}
-    {{- $url = $name | relURL -}}
-  {{- end -}}
-{{- else -}}
+{{- $image := partial "image-source.html" (dict "page" $page "src" $src) -}}
+{{- $url := $image.url -}}
+{{- if not $url -}}
   {{- with resources.Get "images/placeholder.svg" -}}
     {{- $url = .RelPermalink -}}
   {{- end -}}
 {{- end -}}
 {{- with $url }}
   <figure class="newspaper__figure">
-    <img class="newspaper__image" src="{{ . }}" alt="{{ $alt }}"{{ if gt $width 0 }} width="{{ $width }}"{{ end }}{{ if gt $height 0 }} height="{{ $height }}"{{ end }} loading="{{ if $eager }}eager{{ else }}lazy{{ end }}"{{ if $eager }} fetchpriority="high"{{ end }} decoding="async">
+    <img class="newspaper__image" src="{{ . }}" alt="{{ $alt }}"{{ if gt $image.width 0 }} width="{{ $image.width }}"{{ end }}{{ if gt $image.height 0 }} height="{{ $image.height }}"{{ end }} loading="{{ if $eager }}eager{{ else }}lazy{{ end }}"{{ if $eager }} fetchpriority="high"{{ end }} decoding="async">
   </figure>
-{{- end }}
+{{- end -}}

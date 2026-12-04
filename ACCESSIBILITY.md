@@ -131,8 +131,28 @@ overrides of `assets/css/main.css` and are activated without JavaScript:
   such.
 - The content of a page is written in Markdown – there is no video, audio or
   embedded frame in the theme.
+- The `figure` shortcode requires the parameter `alt`. A build without it
+  stops, so that a picture never reaches the site without a decision about
+  its alternative text. An empty `alt` marks the picture as decorative.
 
-### 2.7 Language
+### 2.7 Shortcodes
+
+The shortcodes of the theme (`SHORTCODES.md`) follow the same rules as the
+templates:
+
+- They render semantic HTML: `<figure>` with `<figcaption>` for a picture,
+  `<dl>` for the details of an event, `<time datetime="…">` for a date,
+  `<dfn>` for a term, `<table>` with `<caption>` and `scope="col"` for a
+  table.
+- The `callout` and the `summary` are boxes with the role `note`: they are
+  additional information for the article and not a region of their own. The
+  label of the box is its accessible name.
+- The type of a callout ("Note", "Tip", "Warning", "Important") is visible
+  text. The meaning never depends on the colour alone.
+- A link that opens a new tab carries the hint "(opens in a new tab)".
+- A shortcode needs no script and makes no request to a third party.
+
+### 2.8 Language
 
 - `<html lang>` follows the language of the page (`en-us`, `de-de`, …).
 - Links to another language carry a `lang` attribute, so that a screen reader
@@ -140,7 +160,7 @@ overrides of `assets/css/main.css` and are activated without JavaScript:
 - The alternate versions of a page are announced with `<link rel="alternate"
   hreflang="…">` in the head of the document.
 
-### 2.8 ARIA inventory
+### 2.9 ARIA inventory
 
 The rule of the theme is: *use HTML first, ARIA only where HTML has no
 equivalent*. The following is the complete list of the ARIA attributes in
@@ -152,7 +172,9 @@ equivalent*. The following is the complete list of the ARIA attributes in
 | `aria-label` | sidebar (`Sidebar`) | Distinguishes the sidebar from the widgets inside it. |
 | `aria-label` | lists of posts (`Posts`), of the easy language section (`Easy language posts`), of the tags (`Tags`), of the other versions of a text (`Other versions of this text`) | A list without a heading of its own gets a name instead. |
 | `aria-labelledby` | `<section>`, `<aside>`, `<article>` | Names the region by its own heading. |
+| `aria-labelledby` | the boxes of the `callout` and the `summary` shortcode | Names the note by its visible label. |
 | `aria-labelledby` | navigation of the table of contents | Gives the navigation of Hugo the name of the widget heading. |
+| `role="note"` | the boxes of the `callout` and the `summary` shortcode | A box with additional information for the article is not a region of its own. |
 | `aria-current="page"` | main navigation, pagination | Marks the current page. |
 | `aria-current="true"` | language switcher | Marks the language of the current page. |
 | `aria-hidden="true"` | number of posts of a taxonomy term | The visible number "(8)" is replaced by the text "8 posts" for screen readers. |
@@ -160,8 +182,10 @@ equivalent*. The following is the complete list of the ARIA attributes in
 
 Deliberately **not** used:
 
-- No `role` attribute at all – `<nav>`, `<main>`, `<aside>`, `<article>` and
-  `<section>` already carry their role.
+- No role that HTML already carries – `<nav>`, `<main>`, `<aside>`,
+  `<article>` and `<section>` already carry their role. The only role in the
+  theme is `note`, which replaces the role of `<aside>` for the boxes of the
+  shortcodes.
 - No `aria-live` regions – the theme does not change content without a page
   load.
 - No `aria-label` that repeats the visible text of an element.
@@ -452,6 +476,16 @@ VoiceOver announces the same structure. Differences to keep in mind:
    judge whether an announcement is understandable, whether the reading order
    of a screen reader is helpful or whether the easy language section is
    really easy to read.
+7. **The labels of the shortcodes are English.** The words "Note", "Tip",
+   "Warning", "Important", "In short", "Date", "Time", "Location" and
+   "Details" of the shortcodes are hard coded, like the labels of the
+   templates. A site in another language replaces the shortcode in its own
+   `layouts/shortcodes/` directory or uses the `label` parameter of the
+   `callout` (see `SHORTCODES.md`).
+8. **A wide table has no scroll container.** The `table` shortcode does not
+   add a horizontally scrollable container, because such a container needs
+   an extra stop in the keyboard navigation. A table with many columns has to
+   be split into two tables or rendered as a list.
 
 ## 8. Checklist for contributors
 
@@ -469,6 +503,8 @@ When a change touches the templates or the stylesheet:
 - [ ] New interactive elements are native elements and are reachable with the
       keyboard.
 - [ ] No positive `tabindex` is introduced.
+- [ ] New shortcodes render semantic HTML, need no JavaScript and make no
+      request to a third party (see `SHORTCODES.md`).
 - [ ] New colours are added as tokens and reach the contrast minimum of
       section 4.2.
 - [ ] `python3 scripts/a11y-check.py`, `python3 scripts/contrast-check.py`

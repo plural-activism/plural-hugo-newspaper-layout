@@ -1,0 +1,29 @@
+{{- /* Term: an inline definition of a word.
+
+       Usage:
+         {{< term "quiet hours" "the period between 10 pm and 6 am" >}}
+
+       Parameters:
+         0 – the term (required)
+         1 – the definition (optional)
+
+       If the front matter of the page lists the same term in its glossary,
+       the term links to that entry instead of repeating the definition.
+       The definition is then optional. */ -}}
+{{- $term := .Get 0 | default (.Get "term") -}}
+{{- if not $term -}}
+  {{- errorf "shortcode term: the term is missing" -}}
+{{- end -}}
+{{- $definition := .Get 1 | default (.Get "definition") -}}
+{{- $entry := "" -}}
+{{- range (.Page.Params.glossary | default slice) -}}
+  {{- if and (not $entry) (eq (lower .term) (lower $term)) -}}
+    {{- $entry = . -}}
+  {{- end -}}
+{{- end -}}
+{{- $hasGlossary := partial "shortcode/has-glossary.html" .Page -}}
+{{- if and $entry $hasGlossary -}}
+  <a class="content-term content-term--link" href="#glossary-{{ anchorize $entry.term }}"><dfn>{{ $term }}</dfn></a>
+{{- else -}}
+  <dfn class="content-term">{{ $term }}</dfn>{{ with $definition }} <span class="content-term__definition">({{ . }})</span>{{ end }}
+{{- end -}}

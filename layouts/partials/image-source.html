@@ -1,0 +1,36 @@
+{{- /* Resolves the source of a picture.
+       Expects a dict with:
+         "page" – the page the picture belongs to (for page resources)
+         "src"  – the source: a page resource, a site or theme asset, or a
+                   plain URL or path
+       Returns a dict with:
+         "url"   – the URL of the picture ("" if there is no source)
+         "width" – the width of the picture in pixels (0 if unknown)
+         "height" – the height of the picture in pixels (0 if unknown)
+       Resolution order:
+         1. the source as a page resource (page bundle)
+         2. the source as a site or theme asset
+         3. the source as a plain URL or path */ -}}
+{{- $page := .page -}}
+{{- $src := .src | default "" -}}
+{{- $url := "" -}}
+{{- $width := 0 -}}
+{{- $height := 0 -}}
+{{- with $src -}}
+  {{- $name := . -}}
+  {{- $res := "" -}}
+  {{- with $page.Resources }}{{ $res = .GetMatch $name }}{{ end -}}
+  {{- if not $res }}{{ $res = resources.Get $name }}{{ end -}}
+  {{- if $res -}}
+    {{- $url = $res.RelPermalink -}}
+    {{- if reflect.IsImageResourceProcessable $res -}}
+      {{- $width = $res.Width -}}
+      {{- $height = $res.Height -}}
+    {{- end -}}
+  {{- else if or (hasPrefix $name "http://") (hasPrefix $name "https://") (hasPrefix $name "//") -}}
+    {{- $url = $name | safeURL -}}
+  {{- else -}}
+    {{- $url = $name | relURL -}}
+  {{- end -}}
+{{- end -}}
+{{- return (dict "url" $url "width" $width "height" $height) -}}

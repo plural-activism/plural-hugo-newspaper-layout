@@ -1,0 +1,44 @@
+{{- /* Figure: a picture inside the text of an article, with a caption and
+       an optional credit.
+
+       Usage:
+         {{< figure src="images/community-kitchen.svg"
+                    alt="Illustration of plates on a shared table"
+                    caption="The kitchen opens every Saturday and Sunday."
+                    credit="Illustration: Plural Activism" >}}
+
+       Parameters:
+         src     – the picture: a page resource, a site or theme asset, or a
+                   plain URL or path (required)
+         alt     – the alternative text (required); an empty value marks the
+                   picture as decorative
+         caption – the caption of the picture
+         credit  – the credit of the picture (author, licence, source)
+
+       The source is resolved like the picture of the front page: page
+       resource, then site or theme asset, then plain URL or path. */ -}}
+{{- $keys := slice -}}
+{{- range $key, $_ := .Params }}{{ $keys = $keys | append $key }}{{ end -}}
+{{- if not (in $keys "src") -}}
+  {{- errorf "shortcode figure: the parameter \"src\" is missing" -}}
+{{- end -}}
+{{- if not (in $keys "alt") -}}
+  {{- errorf "shortcode figure: the parameter \"alt\" is missing - use an empty value for a decorative picture" -}}
+{{- end -}}
+{{- $src := .Get "src" -}}
+{{- $alt := .Get "alt" -}}
+{{- $image := partial "image-source.html" (dict "page" .Page "src" $src) -}}
+{{- if not $image.url -}}
+  {{- errorf "shortcode figure: the source %q cannot be resolved" $src -}}
+{{- end -}}
+{{- $caption := .Get "caption" -}}
+{{- $credit := .Get "credit" -}}
+<figure class="content-figure">
+  <img class="content-figure__image" src="{{ $image.url }}" alt="{{ $alt }}"{{ if gt $image.width 0 }} width="{{ $image.width }}"{{ end }}{{ if gt $image.height 0 }} height="{{ $image.height }}"{{ end }} loading="lazy" decoding="async">
+  {{- if or $caption $credit }}
+    <figcaption class="content-figure__caption">
+      {{- with $caption }}<span class="content-figure__text">{{ . }}</span>{{ end -}}
+      {{- with $credit }}<span class="content-figure__credit">{{ . }}</span>{{ end -}}
+    </figcaption>
+  {{- end }}
+</figure>
