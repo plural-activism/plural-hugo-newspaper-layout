@@ -13,6 +13,12 @@ It can be hard to know what to do.
 
 You do not have to deal with this alone.
 
+{{< summary title="In short" >}}
+Volunteer lawyers give free advice about housing and work problems.
+
+You can book a free slot at the community centre.
+{{< /summary >}}
+
 ## Free legal help
 
 There are volunteer lawyers who can help you.

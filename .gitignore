@@ -1,3 +1,5 @@
 .internal
 __pycache__/
 Notes/
+exampleSite/public/*
+exampleSite/public/index.html

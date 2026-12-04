@@ -20,3 +20,5 @@ definition = "Designing services so people with different needs can use them equ
 Organizers are collecting signatures to increase night bus frequency.
 
 The campaign focuses on safer travel for shift workers and students.
+
+The {{< term "Public consultation" >}} runs until the end of June.
